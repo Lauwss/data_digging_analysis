@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: template.aux
+The style file: gbt7714-numerical.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Database file #1: ref.bib
+You've used 6 entries,
+            4281 wiz_defined-function locations,
+            924 strings with 7500 characters,
+and the built_in function-call counts, 23652 in all, are:
+= -- 550
+> -- 2594
+< -- 3296
++ -- 963
+- -- 217
+* -- 167
+:= -- 3327
+add.period$ -- 18
+call.type$ -- 6
+change.case$ -- 19
+chr.to.int$ -- 852
+cite$ -- 6
+duplicate$ -- 108
+empty$ -- 308
+format.name$ -- 69
+if$ -- 6153
+int.to.chr$ -- 1
+int.to.str$ -- 7
+missing$ -- 0
+newline$ -- 40
+num.names$ -- 18
+pop$ -- 1135
+preamble$ -- 1
+purify$ -- 6
+quote$ -- 0
+skip$ -- 2355
+stack$ -- 0
+substring$ -- 1156
+swap$ -- 12
+text.length$ -- 51
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 64
+warning$ -- 0
+while$ -- 66
+width$ -- 0
+write$ -- 87

@@ -1,0 +1,63 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax\else
+  \urlstyle{same}\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \DeclareUrlCommand\doi{\urlstyle{rm}}\else
+  \providecommand\doi[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}\fi
+
+\bibitem[Xiao-qian et~al.(2013)Xiao-qian, Li-ping, Qiang, Xiao-rong, Ying-ping, and Tao]{5c755ba6f56def9798949564}
+XIAO-QIAN~N, LI-PING~L, QIANG~G, et~al.
+\newblock Water quality monitoring and evaluation on the qiusuo brook of china three gorges university\allowbreak[J].
+\newblock 2013, 31.
+
+\bibitem[胡璟\ 等(2025)胡璟, 喻大松, 瞿宏璟, 张一诚, and 王婉玉]{JZGC202522017}
+胡璟, 喻大松, 瞿宏璟, 等.
+\newblock 基于二维水动力模型的入河排污口环境影响研究\allowbreak[J/OL].
+\newblock 价值工程, 2025, 44\penalty0 (22):\penalty0 56-58.
+\newblock DOI: \doi{CNKI:SUN:JZGC.0.2025-22-017}.
+
+\bibitem[刘凯\ 等(2025)刘凯, 刘锋, 彭英湘, 张树楠, 樊娟, 杜晓楠, and 王紫嵘]{HJWR202507001}
+刘凯, 刘锋, 彭英湘, 等.
+\newblock 基于机器学习模型的流域水质评价与预测\allowbreak[J/OL].
+\newblock 环境污染与防治, 2025, 47\penalty0 (07):\penalty0 1-10.
+\newblock DOI: \doi{10.15985/j.cnki.1001-3865.202412005}.
+
+\bibitem[章文卓\ 等(2020)章文卓, 何皓明, and 李子敬]{ZXLJ202002039}
+章文卓, 何皓明, 李子敬.
+\newblock 长江水质的评价和预测\allowbreak[J/OL].
+\newblock 科技资讯, 2020, 18\penalty0 (02):\penalty0 79-80.
+\newblock DOI: \doi{10.16661/j.cnki.1672-3791.2020.02.079}.
+
+\bibitem[沈浩文(2024)]{1025258603.nh}
+沈浩文.
+\newblock 斧头湖水质变化分析及预测研究\allowbreak[D].
+\newblock [出版地不详]: 华中科技大学, 2024.
+
+\bibitem[Li et~al.(2022)Li, Wang, Chen, and Zhang]{li2022recent}
+LI~H, WANG~Q, CHEN~L, et~al.
+\newblock Recent advances in water quality modeling: A review\allowbreak[J].
+\newblock Environmental Science and Pollution Research, 2022, 29\penalty0 (15):\penalty0 21231-21252.
+
+\bibitem[邓聚龙(1989)]{deng1989}
+邓聚龙.
+\newblock 灰色系统理论教程\allowbreak[M].
+\newblock 武汉: 华中理工大学出版社, 1989.
+
+\bibitem[Thomann et~al.(1987)Thomann and Mueller]{thomann1997}
+THOMANN~R, MUELLER~J.
+\newblock Principles of surface water quality modeling and control\allowbreak[M].
+\newblock New York: Harper \& Row, 1987.
+
+\bibitem[Chapra(1997)]{chapra1997}
+CHAPRA~S.
+\newblock Surface water-quality modeling\allowbreak[M].
+\newblock New York: McGraw-Hill, 1997.
+
+\bibitem[刘兆荣\ 等(2012)刘兆荣, 陈景文, and 王鑫]{liu2012}
+刘兆荣, 陈景文, 王鑫.
+\newblock 环境系统数学模型\allowbreak[M].
+\newblock 北京: 化学工业出版社, 2012.
+
+\end{thebibliography}

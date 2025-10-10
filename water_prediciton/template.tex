@@ -1,0 +1,270 @@
+\PassOptionsToPackage{quiet}{xeCJK}
+\documentclass[withoutpreface,bwprint]{cumcmthesis}
+
+
+\usepackage{longtable}  
+\usepackage{geometry}
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+
+
+% 中文字号调整
+\renewcommand{\rmdefault}{ptm}  % Times New Roman
+\zihao{-4}  % 四号
+\renewcommand{\arraystretch}{1.4}
+
+% 表格与排版
+\usepackage{tabularx}
+\usepackage{booktabs}  % 三线表
+\usepackage{makecell}  % \Xhline
+\usepackage{diagbox}   % 斜线表头
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage{etoolbox}
+\BeforeBeginEnvironment{tabular}{\zihao{-5}}
+
+% 数学公式
+\usepackage{amsmath,amssymb}
+
+% 文献管理
+\usepackage[numbers,sort&compress]{natbib}  
+
+% 链接、图形
+\usepackage{url}
+\usepackage{subcaption}  
+\usepackage[ruled,vlined]{algorithm2e}
+
+
+% TikZ 绘图
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, positioning, shapes.geometric, fit, backgrounds, decorations.text}
+
+% 框架
+\usepackage[framemethod=TikZ]{mdframed}
+
+% 自定义颜色与命令
+\definecolor{mygray}{RGB}{208,208,208}
+\definecolor{mymagenta}{RGB}{226,150,116}
+\newcommand*{\mytextstyle}{\sffamily\Large\bfseries\color{black!85}}
+
+\newcommand{\arcarrow}[3]{%
+   \pgfmathsetmacro{\rin}{1.7}
+   \pgfmathsetmacro{\rmid}{2.2}
+   \pgfmathsetmacro{\rout}{2.7}
+   \pgfmathsetmacro{\astart}{#1}
+   \pgfmathsetmacro{\aend}{#2}
+   \pgfmathsetmacro{\atip}{5}
+   \fill[mygray, very thick] (\astart+\atip:\rin)
+                         arc (\astart+\atip:\aend:\rin)
+      -- (\aend-\atip:\rmid)
+      -- (\aend:\rout)   arc (\aend:\astart+\atip:\rout)
+      -- (\astart:\rmid) -- cycle;
+   \path[
+      decoration = {
+         text along path,
+         text = {|\mytextstyle|#3},
+         text align = {align = center},
+         raise = -1.0ex
+      },
+      decorate
+   ](\astart+\atip:\rmid) arc (\astart+\atip:\aend+\atip:\rmid);
+}
+
+\tikzset{
+  >={Latex[width=2mm,length=2mm]},
+  base/.style = {rectangle, rounded corners, draw=black,
+                 minimum width=4cm, minimum height=1cm,
+                 text centered, font=\sffamily},
+  startstop/.style = {base, fill=red!30},
+  decision/.style = {diamond, draw, text centered, inner sep=0pt,
+                     minimum width=4cm, minimum height=1cm, aspect=2,
+                     font=\sffamily},
+  process/.style = {base, minimum width=3.5cm, fill=orange!15,
+                    font=\ttfamily},
+}
+
+% 文档基本信息
+\title{基于AutoGluon与灰色模型的校园河水质预测与空间流域图构建}
+\tihao{}
+\baominghao{}
+\schoolname{}
+\membera{}
+\memberb{}
+\memberc{}
+\supervisor{}
+\yearinput{}
+\monthinput{}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 正文
+\begin{document}
+
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+% \tableofcontents  % 目录
+% \newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
+\pagenumbering{arabic}
+\section{项目背景}
+随着城市化进程的加快，校园人流量逐渐增加，各个校园内的校园河的水质逐渐恶化，例如三峡大学，每年需要投入相当比例的资金用于校园河的治理与维护。为了有效地保护校园河的水质，减少治理成本，提升校园环境质量，亟需建立一套科学的水质预测模型，能够准确预测未来一段时间内的水质变化趋势，从而为水质管理和决策提供有力支持。
+
+本项目的目标是利用 AutoGluon 进行水质预测，并结合 灰色模型 构建二维水质情况流域图，以提供科学的决策支持。
+
+\section{项目方案}
+\subsection{数据选取}
+经过对校园河水质的初步调查，我们确定了校园河水质主要受以下几个因素影响：
+\begin{itemize}
+    \item 气象因素：降雨量、气温、湿度等。
+    \item 水文因素：水流速度。  
+    \item 污染源因素：pH、DO、IMn、COD、BOD5、氨氮、TP
+    \item 人为因素：生活用水。
+\end{itemize}
+
+同时我们通过对时间序列的分析，认为校园河水质具有明显的季节性变化特征，因此我们还会在数据集中加入时间特征，如周、月、季度等。
+
+\subsection{数据收集}
+
+气象相关数据可以直接爬取中国气象局网站的数据，水文数据采用专业的水质检测器测出，水流速度采用流速仪，人流量与生活用水从学校数据库中调取。同时对于水文数据和污染源数据，我们基于Water quality monitoring and evalua-
+tion on the qiusuo brook of china three gorges university\cite{5c755ba6f56def9798949564}设置的七个站点，又额外增加了三个站点，补全了东苑与北门的水质数据。检测周期为2025年10.11-11.21，每三天测量一次。
+
+\subsection{水质预测与评价方法}
+\subsubsection{选择水质评价方法：WQI}
+WQI 是一个综合指标，通常包括多个水质参数，并根据它们的标准值进行加权。它可以帮助简化复杂的水质信息，得出一个易于理解的水质评分。由 于 该 方 法 能 够 有 效 地 整 合 多 种 物  理和化学指标,避 免 了 单 一 指 标 评 估 的 随 机 性 和 主  观 性。 WQI的 计 算 公 式 如 式 (1)所 示
+\begin{equation}
+    WQI =\frac{\sum_{i=1}^{n} (C_iP_i) }{\sum_{i=1}^{n} P_i}
+\end{equation}
+:W 为 WQI;n 为参与计 算 的 水 质 指 标 的 个 数;  $C_i$和$P_i$分别为 变 量i的 归 一 化 值 和 权 重 。  其中，$C_i$参 考 《地 表 水 环 境 质 量 标 准 》(GB38382002)，将 其 从 0~100 分 为 11 个 级 别 进 行 赋 值。WQI介 于 0~100,数 值 越 高 代 表 水 质 良 好 。 水  质 被 分 为 5 个 等 级。
+\begin{table}[H]
+   \caption{WQI等级划分}\label{tab:WQI}
+\begin{center}
+ \begin{tabularx}{\textwidth}{ccX}
+\Xhline{2pt}
+\noalign{\vskip 1pt}
+\toprule
+WQI    & 等级   & 描述 \\
+\midrule
+(90,100]  & 优秀 &水质健康,几乎所有用途的指标都在良好范围内 \\
+(70,90]  & 良好 &水质较好,只有极少数的高浓度污染物,水体提供了良好的生态环境,支持多种生物生活 \\
+(50,70]  & 一般 &水质普遍受到污染,有些污染物可能超过环境限值,需要及时查明污染源 \\
+(25,50]  & 较差 &水质受到严重污染,难以维持正常用水,需要立即采取污染防治措施 \\
+(0,25]  & 差 &水质严重恶化,生态功能几乎完全丧失,已经威胁到人类和环境系统的健康 \\
+
+\bottomrule
+\noalign{\vskip 1pt}
+\Xhline{2pt}
+\end{tabularx}   
+\end{center}
+
+\end{table}
+
+通过将各个水质参数进行标准化和加权，得到一个综合的水质指数（WQI），以此作为水质的预测目标。
+
+\subsubsection{选择预测模型：AutoGluon}
+AutoGluon 是一个开源的自动机器学习 (AutoML) 框架，旨在简化机器学习模型的构建和优化过程。它支持多种任务类型，包括分类、回归、时间序列预测等。我们利用该架构，得出RMLSE最优的前三个模型，对其进行Stacking，最终得到预测模型。
+
+\subsection{二维水质流域图构建}
+根据文献\cite{JZGC202522017}，我们可构建可降解污染物二维对流扩散模型方程：
+\begin{equation}
+      \frac{\partial C}{\partial t}+u\frac{\partial C}{\partial x}+v\frac{\partial C}{\partial y}=D_x\frac{\partial^2 C}{\partial x^2}+D_y\frac{\partial^2 C}{\partial y^2}-K C+S
+\end{equation}
+其中：
+\begin{itemize}
+\item $C(x,y,t)$: 位置$(x,y)$、时间$t$处的污染物浓度
+\item $D_x, D_y$: $x$和$y$方向的扩散系数
+\item $u_x, u_y$: $x$和$y$方向的水流速度分量
+\item $k$: 污染物降解速率常数
+\item $S(x,y,t)$: 污染源项
+\end{itemize}
+
+\subsubsection{灰色GM(1,1)模型}
+
+对于污染源强度预测，采用灰色GM(1,1)模型：
+
+设原始污染源强度序列为：
+\begin{equation}
+S^{(0)} = (s^{(0)}(1), s^{(0)}(2), \dots, s^{(0)}(n))
+\end{equation}
+
+进行一阶累加生成(1-AGO)：
+\begin{equation}
+s^{(1)}(k) = \sum_{i=1}^{k} s^{(0)}(i), \quad k = 1,2,\dots,n
+\label{eq:ago}
+\end{equation}
+
+构造数据矩阵：
+\begin{equation}
+\bm{B} = 
+\begin{bmatrix}
+-\frac{1}{2}[s^{(1)}(1)+s^{(1)}(2)] & 1 \\
+-\frac{1}{2}[s^{(1)}(2)+s^{(1)}(3)] & 1 \\
+\vdots & \vdots \\
+-\frac{1}{2}[s^{(1)}(n-1)+s^{(1)}(n)] & 1
+\end{bmatrix}, \quad
+\bm{Y}_n = 
+\begin{bmatrix}
+s^{(0)}(2) \\
+s^{(0)}(3) \\
+\vdots \\
+s^{(0)}(n)
+\end{bmatrix}
+\end{equation}
+
+求解灰参数：
+\begin{equation}
+\hat{\bm{a}} = [a, u]^T = (\bm{B}^T\bm{B})^{-1}\bm{B}^T\bm{Y}_n
+\label{eq:parameter}
+\end{equation}
+
+得到时间响应函数：
+\begin{equation}
+\hat{s}^{(1)}(t) = \left[s^{(0)}(1) - \frac{u}{a}\right]e^{-a(t-1)} + \frac{u}{a}
+\label{eq:time_response}
+\end{equation}
+
+累减还原得到预测值：
+\begin{equation}
+\hat{s}^{(0)}(t) = \hat{s}^{(1)}(t) - \hat{s}^{(1)}(t-1), \quad t \geq 2
+\end{equation}
+
+\subsubsection{模型耦合策略}
+
+灰色模型预测的污染源强度作为扩散方程的时变边界条件：
+\begin{equation}
+C(x_0, y_0, t) = \hat{S}(t)
+\end{equation}
+其中$\hat{S}(t)$为灰色模型预测的$t$时刻污染源强度。最终利用有限元差分，可求解该偏微分方程，得到二维水质流域图。
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 参考文献
+\nocite{*}
+\bibliographystyle{gbt7714-numerical}  % 引用格式
+\bibliography{ref.bib}  % bib源
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 附录
+
+\end{document}
+
+
+%%%%%双图模板%%%%%%
+% \begin{figure}
+% \centering
+% \subcaptionbox{炉温曲线示意图\label{fig:双图a}}
+% {\includegraphics[width=.4\textwidth]{炉温曲线示意图.png}}
+% \subcaptionbox{问题1炉温曲线\label{fig:双图b}}
+% {\includegraphics[width=.4\textwidth]{问题1炉温曲线.png}}
+% \caption{双图}\label{fig:双图}
+% \end{figure} 
+%%%%%双图模板%%%%%%

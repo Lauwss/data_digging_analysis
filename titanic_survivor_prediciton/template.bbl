@@ -1,0 +1,40 @@
+\begin{thebibliography}{6}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax\else
+  \urlstyle{same}\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \DeclareUrlCommand\doi{\urlstyle{rm}}\else
+  \providecommand\doi[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}\fi
+
+\bibitem[司守奎\ 等(2011)司守奎 and 孙玺菁]{司守奎2011数学建模算法与应用}
+司守奎, 孙玺菁.
+\newblock 数学建模算法与应用\allowbreak[M].
+\newblock 北京: 国防工业出版社, 2011.
+
+\bibitem[卓金武(2011)]{卓金武2011MATLAB}
+卓金武.
+\newblock MATLAB在数学建模中的应用\allowbreak[M].
+\newblock 北京: 北京航空航天大学出版社, 2011.
+
+\bibitem[Zhou et~al.(2025)Zhou, Duan, and Xie]{zhou2025multivariate}
+ZHOU~Q, DUAN~H, XIE~D.
+\newblock A multivariate partial grey prediction model based on second-order traffic flow kinematics equation and its application\allowbreak[J].
+\newblock Journal of Computational and Applied Mathematics, 2025, 463:\penalty0 116505.
+
+\bibitem[Duan et~al.(2024)Duan and Zhou]{duan2024novel}
+DUAN~H, ZHOU~Q.
+\newblock A novel partial grey prediction model based on traffic flow wave equation and its application\allowbreak[J].
+\newblock Engineering Applications of Artificial Intelligence, 2024, 133:\penalty0 108142.
+
+\bibitem[Xie et~al.(2024)Xie, Chen, and Duan]{xie2024dynamic}
+XIE~D, CHEN~H, DUAN~H.
+\newblock A dynamic multivariate partial grey model based on the traffic flow parameter equation and its application\allowbreak[J].
+\newblock Physica A: Statistical Mechanics and its Applications, 2024, 656:\penalty0 130204.
+
+\bibitem[OpenAI（ChatGPT）(2025)]{chatgpt}
+OPENAI（CHATGPT）.
+\newblock Chatgpt-5\allowbreak[Z].
+\newblock [S.l.: s.n.], 2025.
+
+\end{thebibliography}
